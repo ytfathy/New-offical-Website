@@ -122,10 +122,12 @@ section{position:relative}
 .page .desc{margin:0;font-size:clamp(.86rem,1.2vw,1rem);line-height:1.55;color:#2c3a63}
 .ptags{display:flex;flex-wrap:wrap;gap:.35rem}
 .ptags span{font-size:.7rem;font-weight:600;padding:.25rem .55rem;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,#fff);color:color-mix(in srgb,var(--c) 70%,#071A45);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
-.page .acts{display:flex;gap:.45rem;margin-top:auto;flex-wrap:wrap}
-.page .acts .btn{padding:.55rem .9rem;font-size:.8rem}
-.page .acts .btn-open{color:#2a1c00;background:var(--gold);font-weight:700;box-shadow:0 10px 24px -8px rgba(246,184,26,.85)}
-.page .acts .btn-open:hover{background:#FFC93A}
+.book .acts{display:flex;gap:.45rem;flex-wrap:wrap}
+.page .acts{margin-top:auto;display:none}
+.face.back .acts{margin-top:1rem}
+.book .acts .btn{padding:.55rem .9rem;font-size:.8rem}
+.book .acts .btn-open{color:#2a1c00;background:var(--gold);font-weight:700;box-shadow:0 10px 24px -8px rgba(246,184,26,.85)}
+.book .acts .btn-open:hover{background:#FFC93A}
 .cover{position:absolute;inset:0 0 0 50%;transform-origin:0 50%;transform-style:preserve-3d;z-index:2}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;overflow:hidden}
 .face.front{border-radius:4px 14px 14px 4px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(255,255,255,.18) 3%,rgba(0,0,0,0) 8%),radial-gradient(120% 90% at 85% 10%,rgba(255,255,255,.28),transparent 55%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#040C24));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.9)}
@@ -297,6 +299,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
   .book{aspect-ratio:auto;height:390px}
   .page,.cover{left:0;border-radius:14px}
   .face.front{border-radius:14px}
+  .page .acts{display:flex}
+  .face.back .acts{display:none}
   .spine{height:calc(var(--h) * .74px)}
   .bookend{height:80px}
 }
@@ -551,8 +555,10 @@ function fillBook(i){
   const [g,k,d,t]=PROGS[i], s=SUBJ[k];
   book.style.setProperty('--c',s.c);
   coverF.innerHTML=`<div class="cf-top"><span>IEE</span><span>Grade ${g}</span></div><div class="cf-glyph">${s.g}</div><div><div class="cf-title">${s.n}</div><div class="cf-ar">${s.ar}</div></div>`;
-  coverB.innerHTML=`<div class="cb-glyph">${s.g}</div><div><div class="cb-ar">${s.ar}</div><div class="cb-en">Grade ${g} · ${s.n}</div></div><div class="cb-foot">International Education Egypt</div>`;
-  pageR.innerHTML=`<div class="pr-top"><span class="gpill">Grade ${g}</span><span>${pad(i+1)} / 14</span></div><h3>${s.n}</h3><p class="desc">${d}</p><div class="ptags">${t.map(x=>`<span>${x}</span>`).join('')}</div><div class="acts"><a class="btn btn-open" href="${APPS[g+'-'+k]||LIVE+'#program-g'+g+'-'+k}" target="_blank" rel="noopener">Open program</a><a class="btn btn-wa" href="${waLink(g,s)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`;
+  const acts=`<div class="acts"><a class="btn btn-open" href="${APPS[g+'-'+k]||LIVE+'#program-g'+g+'-'+k}" target="_blank" rel="noopener">Open program</a><a class="btn btn-wa" href="${waLink(g,s)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`;
+  coverB.innerHTML=`<div class="cb-glyph">${s.g}</div><div><div class="cb-ar">${s.ar}</div><div class="cb-en">Grade ${g} · ${s.n}</div>${acts}</div><div class="cb-foot">International Education Egypt</div>`;
+  // right page keeps a copy only for phones, where the cover (left page) is hidden
+  pageR.innerHTML=`<div class="pr-top"><span class="gpill">Grade ${g}</span><span>${pad(i+1)} / 14</span></div><h3>${s.n}</h3><p class="desc">${d}</p><div class="ptags">${t.map(x=>`<span>${x}</span>`).join('')}</div>${acts}`;
   pIdx.textContent=pad(i+1);
   spines.forEach((sp,j)=>{sp.classList.toggle('on',j===i); sp.setAttribute('aria-pressed',j===i);});
 }
